@@ -1,0 +1,6 @@
+{
+  "name": "StridePulse",
+  "description": "Personal fitness goal tracker with real-time analytics, social milestones, phone verification, push reminders, and product behavior insights powered by Firebase.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

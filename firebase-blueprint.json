@@ -1,0 +1,528 @@
+{
+  "entities": {
+    "UserPrivateProfile": {
+      "title": "UserPrivateProfile",
+      "description": "Private user account, verified phone number, and daily notification preferences strictly isolated to the account owner.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "phoneNumber": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "phoneVerified": {
+          "type": "boolean"
+        },
+        "dailyCalorieTarget": {
+          "type": "number"
+        },
+        "dailyMinutesTarget": {
+          "type": "number"
+        },
+        "reminderEnabled": {
+          "type": "boolean"
+        },
+        "reminderTime": {
+          "type": "string",
+          "maxLength": 5,
+          "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+        },
+        "pushPermission": {
+          "type": "string",
+          "enum": ["default", "granted", "denied"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "phoneNumber",
+        "phoneVerified",
+        "dailyCalorieTarget",
+        "dailyMinutesTarget",
+        "reminderEnabled",
+        "reminderTime",
+        "pushPermission",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserLikedPost": {
+      "title": "UserLikedPost",
+      "description": "Private lookup record tracking which community posts a user has given kudos to.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "postId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "postId", "createdAt"]
+    },
+    "PublicAthleteProfile": {
+      "title": "PublicAthleteProfile",
+      "description": "Publicly visible non-PII athlete profile for social leaderboards and community recognition.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "handle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9_.\\-]+$"
+        },
+        "avatarUrl": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "primaryFocus": {
+          "type": "string",
+          "enum": ["Running", "Strength", "Cycling", "HIIT", "Mobility"]
+        },
+        "weeklyMinutes": {
+          "type": "number"
+        },
+        "weeklyCalories": {
+          "type": "number"
+        },
+        "streakDays": {
+          "type": "number"
+        },
+        "totalWorkouts": {
+          "type": "number"
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "handle",
+        "avatarUrl",
+        "primaryFocus",
+        "weeklyMinutes",
+        "weeklyCalories",
+        "streakDays",
+        "totalWorkouts",
+        "isPublic",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "FitnessGoal": {
+      "title": "FitnessGoal",
+      "description": "Personal fitness target with measurable progress and terminal completion lock.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Running", "Strength", "Cycling", "HIIT", "Mobility", "Steps"]
+        },
+        "unit": {
+          "type": "string",
+          "enum": ["km", "min", "kcal", "sessions", "steps"]
+        },
+        "targetValue": {
+          "type": "number"
+        },
+        "currentValue": {
+          "type": "number"
+        },
+        "cadence": {
+          "type": "string",
+          "enum": ["daily", "weekly", "monthly"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "completed", "archived"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "category",
+        "unit",
+        "targetValue",
+        "currentValue",
+        "cadence",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WorkoutSession": {
+      "title": "WorkoutSession",
+      "description": "Logged fitness session contributing to real-time personal analytics and goals.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Running", "Strength", "Cycling", "HIIT", "Mobility"]
+        },
+        "durationMinutes": {
+          "type": "number"
+        },
+        "caloriesBurned": {
+          "type": "number"
+        },
+        "distanceKm": {
+          "type": "number"
+        },
+        "avgHeartRate": {
+          "type": "number"
+        },
+        "rpe": {
+          "type": "number"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 280
+        },
+        "goalId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "dateKey": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "category",
+        "durationMinutes",
+        "caloriesBurned",
+        "distanceKm",
+        "avgHeartRate",
+        "rpe",
+        "notes",
+        "goalId",
+        "dateKey",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SocialPost": {
+      "title": "SocialPost",
+      "description": "Public workout milestone shared to the community feed with atomic kudos counter.",
+      "type": "object",
+      "properties": {
+        "authorId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "authorHandle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 32
+        },
+        "authorAvatar": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "caption": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "workoutSummary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Running", "Strength", "Cycling", "HIIT", "Mobility", "Milestone"]
+        },
+        "metricHighlight": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "kudosCount": {
+          "type": "number"
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["public"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "authorId",
+        "authorName",
+        "authorHandle",
+        "authorAvatar",
+        "caption",
+        "workoutSummary",
+        "category",
+        "metricHighlight",
+        "kudosCount",
+        "visibility",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PostKudo": {
+      "title": "PostKudo",
+      "description": "Single-user kudo record synchronized atomically with the parent post kudosCount.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "postId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "postId", "createdAt"]
+    },
+    "MilestoneAlert": {
+      "title": "MilestoneAlert",
+      "description": "Personal milestone notification or daily engagement reminder log.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "milestoneType": {
+          "type": "string",
+          "enum": ["daily_goal", "streak", "personal_record", "reminder", "social"]
+        },
+        "isRead": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "message",
+        "milestoneType",
+        "isRead",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AnalyticsEvent": {
+      "title": "AnalyticsEvent",
+      "description": "Append-only product usage telemetry event for feature adoption and retention analytics.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "eventName": {
+          "type": "string",
+          "enum": [
+            "view_tab",
+            "log_workout",
+            "create_goal",
+            "complete_goal",
+            "share_post",
+            "give_kudos",
+            "enable_notifications",
+            "verify_phone",
+            "export_report"
+          ]
+        },
+        "featureArea": {
+          "type": "string",
+          "enum": ["overview", "goals", "workouts", "social", "milestones", "analytics", "auth"]
+        },
+        "label": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "durationMs": {
+          "type": "number"
+        },
+        "dateKey": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "eventName",
+        "featureArea",
+        "label",
+        "durationMs",
+        "dateKey",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPrivateProfile" },
+      "description": "Private user profile and notification preferences isolated by UID."
+    },
+    "/users/{userId}/liked_posts/{postId}": {
+      "schema": { "$ref": "#/entities/UserLikedPost" },
+      "description": "Private lookup of posts the user has given kudos to."
+    },
+    "/public_profiles/{userId}": {
+      "schema": { "$ref": "#/entities/PublicAthleteProfile" },
+      "description": "Public non-PII athlete metrics for community leaderboard."
+    },
+    "/goals/{goalId}": {
+      "schema": { "$ref": "#/entities/FitnessGoal" },
+      "description": "Personal fitness goals owned by the authenticated user."
+    },
+    "/workouts/{workoutId}": {
+      "schema": { "$ref": "#/entities/WorkoutSession" },
+      "description": "Logged workout sessions owned by the authenticated user."
+    },
+    "/social_posts/{postId}": {
+      "schema": { "$ref": "#/entities/SocialPost" },
+      "description": "Community workout milestone posts with atomic kudos counter."
+    },
+    "/social_posts/{postId}/kudos/{kudoUserId}": {
+      "schema": { "$ref": "#/entities/PostKudo" },
+      "description": "Atomic per-user kudos subcollection enforcing 1 kudo per user."
+    },
+    "/milestones/{milestoneId}": {
+      "schema": { "$ref": "#/entities/MilestoneAlert" },
+      "description": "Personal daily milestone notifications and alerts."
+    },
+    "/analytics_events/{eventId}": {
+      "schema": { "$ref": "#/entities/AnalyticsEvent" },
+      "description": "Append-only product behavior telemetry events."
+    }
+  }
+}
